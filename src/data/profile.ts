@@ -12,7 +12,7 @@ export const profile: SidebarPortfolioTemplateProps = {
   stats: [
     { value: "5.8M+", label: "resumes processed" },
     { value: "63→92%", label: "LLM-judge alignment on egocentric data" },
-    { value: "20K", label: "Google raters served" },
+    { value: "20K", label: "search-quality raters served" },
   ],
   details: [
     { icon: "clock", label: "Immediate joiner" },
@@ -51,7 +51,7 @@ export const profile: SidebarPortfolioTemplateProps = {
 
   about: [
     "I'm a Machine Learning Engineer with 4+ years of building and scaling production LLM systems across knowledge-graph retrieval and RAG, LLM evaluation and guardrails, and inference optimization.",
-    "I led the architecture of a Knowledge Graph (Graphiti, Kuzu) + RAG platform rolled out to 20,000 Google raters, scaled an LLM resume-intelligence pipeline from 300K to 5.8M+ resumes (70s+ → 4–7s latency), and raised an LLM-as-a-Judge system's alignment with human raters on egocentric robotics data from 63% to 92%. I'm hands-on from fine-tuning (SFT, LoRA) to production serving (vLLM, TensorRT-LLM).",
+    "I led the architecture of a Knowledge Graph (Graphiti, Kuzu) + RAG platform rolled out to 20,000 search-quality raters at a Big Tech client, scaled an LLM resume-intelligence pipeline from 300K to 5.8M+ resumes (70s+ → 4–7s latency), and raised an LLM-as-a-Judge system's alignment with human raters on egocentric robotics data from 63% to 92%. I'm hands-on from fine-tuning (SFT, LoRA) to production serving (vLLM, TensorRT-LLM).",
   ],
   keySkills: [
     "RAG & GraphRAG",
@@ -78,9 +78,9 @@ export const profile: SidebarPortfolioTemplateProps = {
           end: "Nov 2026",
           projects: [
             {
-              name: "Google Search Raters Assistant",
+              name: "Search Quality Raters Assistant (Big Tech client)",
               highlights: [
-                "Led the end-to-end architecture and delivery of an enterprise Rater Assistance Platform combining Knowledge Graph retrieval (Graphiti), RAG for relevant examples retrieval, reranking, and LLM-based response generation; supported an initial rollout to 20,000 Google raters.",
+                "Led the end-to-end architecture and delivery of an enterprise Rater Assistance Platform combining Knowledge Graph retrieval (Graphiti), RAG for relevant examples retrieval, reranking, and LLM-based response generation; supported an initial rollout to 20,000 search-quality raters at a Big Tech client.",
                 "Achieved 95% alignment with QC feedback on a 3,000-sample evaluation set.",
                 "Architected the production migration from Amazon Neptune (paid, managed) to Kuzu (open-source), defining the graph ingestion and deployment architecture under file-based database constraints; eliminated graph-database licensing cost and, with pipeline optimizations, reduced p50 latency by 64% (70s → 25s).",
                 "Built the serving stack on PostgreSQL (pgvector) for vector retrieval, RabbitMQ for asynchronous processing, and ArgoCD for GitOps-based deployments.",
