@@ -11,3 +11,6 @@ dist
 /profile.png
 /profile-picture.png
 /Rohit-Bhandari-Resume.pdf
+
+# Playwright test output (snapshots, screenshots, downloads)
+.playwright-mcp/
