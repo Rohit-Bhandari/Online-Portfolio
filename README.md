@@ -8,7 +8,7 @@ Built with React, TypeScript and Vite, and deployed to GitHub Pages.
 
 ## Update the content
 
-All text, links, experience, education, certifications and skills are in [`src/data/profile.ts`](src/data/profile.ts).
+All text, links, experience, projects, education, certifications and skills are in [`src/data/profile.ts`](src/data/profile.ts).
 
 | What | Where |
 |---|---|

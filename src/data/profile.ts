@@ -194,6 +194,26 @@ export const profile: SidebarPortfolioTemplateProps = {
     },
   ],
 
+  projects: [
+    {
+      name: "AIConceptory",
+      subtitle: "Free ML & AI engineering course",
+      date: "2026",
+      summary: "A free, open-source website that takes you from the maths basics to production LLM systems and agents.",
+      highlights: [
+        "202 lessons in 27 modules, from linear algebra and classical ML to RAG, agents, LLM serving and ML system design.",
+        "2,400+ interview questions with full answers, plus a practice page to search and filter them.",
+        "Interactive visuals in the lessons, and 200+ Python notebooks to run the ideas yourself.",
+        "Built as a fully static site with Next.js, TypeScript, MDX and Tailwind, with automated tests, on Vercel.",
+      ],
+      links: [
+        { label: "Visit the site", href: "https://aiconceptory.vercel.app" },
+        { label: "Source code", href: "https://github.com/Rohit-Bhandari/aiconceptory" },
+      ],
+      logo: { color: "#d8431f", glyph: "curve" },
+    },
+  ],
+
   education: [
     {
       school: "University Visvesvaraya College of Engineering (UVCE), Bengaluru",

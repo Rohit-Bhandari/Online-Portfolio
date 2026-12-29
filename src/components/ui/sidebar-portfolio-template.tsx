@@ -16,7 +16,7 @@ import * as React from "react"
 
 export type SptDetailIcon = "pin" | "briefcase" | "globe" | "clock" | "mail" | "spark" | "cap"
 export type SptSocialIcon = "linkedin" | "x" | "github" | "dribbble" | "instagram" | "globe" | "mail" | "whatsapp" | "phone"
-export type SptGlyph = "orbit" | "flower" | "hash" | "cap" | "book" | "spark" | "bolt" | "leaf" | "cube"
+export type SptGlyph = "orbit" | "flower" | "hash" | "cap" | "book" | "spark" | "bolt" | "leaf" | "cube" | "curve"
 
 export type SptDetail = { icon: SptDetailIcon; label: string }
 export type SptSocial = { label: string; href: string; icon: SptSocialIcon }
@@ -37,6 +37,16 @@ export type SptRole = {
   skills?: string[]
 }
 export type SptProject = { name: string; highlights: string[] }
+/** A project of your own, outside any job, with links to see it. */
+export type SptOwnProject = {
+  name: string
+  subtitle?: string
+  date?: string
+  summary?: string
+  highlights?: string[]
+  links?: { label: string; href: string }[]
+  logo?: SptLogo
+}
 /** A headline number for the sidebar. The last number in `value` counts up on load. */
 export type SptStat = { value: string; label: string }
 /** A certification: shown under Education with an optional credential link. */
@@ -56,6 +66,7 @@ export type SptSkillGroup = { name: string; items: SptSkill[] }
 export type SptLabels = {
   about: string
   experience: string
+  projects: string
   education: string
   skills: string
   contact: string
@@ -90,6 +101,8 @@ export interface SidebarPortfolioTemplateProps {
   about?: string | string[]
   keySkills?: string[]
   experience?: SptCompany[]
+  /** Shown between Experience and Education. */
+  projects?: SptOwnProject[]
   education?: SptSchool[]
   certifications?: SptCert[]
   skills?: SptSkillGroup[]
@@ -127,6 +140,7 @@ export interface SidebarPortfolioTemplateProps {
 const DEFAULT_LABELS: SptLabels = {
   about: "About",
   experience: "Experience",
+  projects: "Projects",
   education: "Education",
   skills: "Skills",
   contact: "Contact",
@@ -578,6 +592,13 @@ function Glyph({ glyph }: { glyph: SptGlyph }) {
           <circle cx="10" cy="10" r="1.6" fill="currentColor" />
         </g>
       )
+    case "curve":
+      return (
+        <g {...s}>
+          <path d="M2.5 4.5c1.2 7.5 4 11.5 7.5 11.5s6.3-4 7.5-11.5" />
+          <circle cx="10" cy="11.8" r="2.2" fill="#fff" stroke="none" />
+        </g>
+      )
     case "hash":
       return <path d="M8 3.5 6.8 16.5M13.2 3.5 12 16.5M4 7.6h12.2M3.6 12.4h12.2" {...s} />
     case "cap":
@@ -884,6 +905,7 @@ const SPT_CSS = `
 .spt-certs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .spt-cert-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;color:var(--spt-muted);transition:color .2s}
 .spt-cert-link:hover{color:var(--spt-accent)}
+.spt-proj-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}
 .spt-cert-link svg{transition:transform .25s}
 .spt-cert-link:hover svg{transform:translate(2px,-2px)}
 .spt-tags{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0;padding:0;list-style:none}
@@ -1138,7 +1160,7 @@ const SPT_CSS = `
 
 type Toast = { id: number; text: string }
 type Quip = { id: number; text: string }
-type Key = "about" | "experience" | "education" | "skills" | "contact"
+type Key = "about" | "experience" | "projects" | "education" | "skills" | "contact"
 
 export default function SidebarPortfolioTemplate({
   name = "Oliver Rowland",
@@ -1158,6 +1180,7 @@ export default function SidebarPortfolioTemplate({
   about = DEFAULT_ABOUT,
   keySkills = DEFAULT_KEY_SKILLS,
   experience = DEFAULT_EXPERIENCE,
+  projects = [],
   education = DEFAULT_EDUCATION,
   certifications = [],
   skills = DEFAULT_SKILLS,
@@ -1228,6 +1251,7 @@ export default function SidebarPortfolioTemplate({
     [
       ["about", L.about, aboutParas.length > 0 || keySkills.length > 0],
       ["experience", L.experience, experience.length > 0],
+      ["projects", L.projects, projects.length > 0],
       ["education", L.education, education.length > 0 || certifications.length > 0],
       ["skills", L.skills, skills.length > 0],
     ] as [Key, string, boolean][]
@@ -1862,6 +1886,53 @@ export default function SidebarPortfolioTemplate({
                         </li>
                       ))}
                     </ol>
+                  </div>
+                </section>
+              )}
+
+              {/* projects */}
+              {projects.length > 0 && (
+                <section id={sid("projects")} aria-labelledby={sid("projects") + "-h"} className="spt-sec">
+                  <div {...reveal("projects")}>
+                    <h2 id={sid("projects") + "-h"} className="spt-h2 spt-serif">
+                      {L.projects}
+                    </h2>
+                    <ul className="spt-edus">
+                      {projects.map((p) => (
+                        <li key={p.name} className="spt-edu">
+                          <LogoTile logo={p.logo} name={p.name} />
+                          <div>
+                            <div className="spt-role-head">
+                              <div>
+                                <h3 className="spt-serif">{p.name}</h3>
+                                {p.subtitle && <p className="spt-meta">{p.subtitle}</p>}
+                              </div>
+                              {p.date && <p className="spt-date">{p.date}</p>}
+                            </div>
+                            {p.summary && <p className="spt-p">{p.summary}</p>}
+                            {p.highlights && p.highlights.length > 0 && (
+                              <ul className="spt-bul">
+                                {p.highlights.map((h) => (
+                                  <li key={h}>{h}</li>
+                                ))}
+                              </ul>
+                            )}
+                            {p.links && p.links.length > 0 && (
+                              <div className="spt-proj-links">
+                                {p.links.map((l) => (
+                                  <a key={l.href} className="spt-cert-link" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label + ": " + p.name}>
+                                    {l.label}
+                                    <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
+                                      <path d="M3 7 7 3M3.6 3H7v3.4" />
+                                    </svg>
+                                  </a>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </section>
               )}
